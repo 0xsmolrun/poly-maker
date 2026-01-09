@@ -11,6 +11,7 @@ Poly-Maker is a comprehensive solution for automated market making on Polymarket
 - Customizable trade parameters fetched from Google Sheets
 - Automated position merging functionality
 - Sophisticated spread and price management
+- **Web-based control panel** for easy bot configuration and monitoring
 
 ## Structure
 
@@ -21,6 +22,7 @@ The repository consists of several interconnected modules:
 - `poly_stats`: Account statistics tracking
 - `poly_utils`: Shared utility functions
 - `data_updater`: Separate module for collecting market information
+- `webapp`: Web-based control panel for bot configuration and monitoring
 
 ## Requirements
 
@@ -129,9 +131,24 @@ This should run continuously in the background (preferably on a different IP tha
 
 #### 8. Start the market making bot
 
+**Option A: Command Line (Traditional)**
 ```bash
 uv run python main.py
 ```
+
+**Option B: Web Interface (Recommended)**
+```bash
+python webapp/app.py
+```
+
+Then open your browser to `http://localhost:5000` to access the control panel where you can:
+- Configure your wallet and Google Sheets settings
+- Start/stop the bot with a single click
+- Monitor bot status in real-time
+- View live logs
+- See all available trading parameters
+
+See [webapp/README.md](webapp/README.md) for detailed webapp documentation.
 
 ## Configuration
 

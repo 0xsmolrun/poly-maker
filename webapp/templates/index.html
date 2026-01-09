@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poly-Maker Bot Control Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Poly-Maker Bot</h1>
+            <p class="subtitle">Automated Market Making for Polymarket</p>
+        </header>
+
+        <!-- Status Section -->
+        <section class="status-section">
+            <h2>Bot Status</h2>
+            <div class="status-card" id="statusCard">
+                <div class="status-indicator">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span class="status-text" id="statusText">Checking...</span>
+                </div>
+                <div class="status-details" id="statusDetails">
+                    <p><strong>PID:</strong> <span id="statusPid">-</span></p>
+                    <p><strong>Uptime:</strong> <span id="statusUptime">-</span></p>
+                    <p id="statusError" class="error-message" style="display: none;"></p>
+                </div>
+                <div class="status-controls">
+                    <button id="startBtn" class="btn btn-success" onclick="startBot()">Start Bot</button>
+                    <button id="stopBtn" class="btn btn-danger" onclick="stopBot()">Stop Bot</button>
+                    <button class="btn btn-secondary" onclick="refreshStatus()">Refresh</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configuration Section -->
+        <section class="config-section">
+            <h2>Configuration</h2>
+            <form id="configForm" onsubmit="saveConfig(event)">
+                <div class="form-group">
+                    <label for="browserAddress">Wallet Address *</label>
+                    <input type="text" id="browserAddress" name="BROWSER_ADDRESS" placeholder="0x..." required>
+                    <small>Your Ethereum wallet address</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="privateKey">Private Key *</label>
+                    <input type="password" id="privateKey" name="PK" placeholder="0x..." required>
+                    <small>Your wallet private key (kept secure locally)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="spreadsheetUrl">Google Spreadsheet URL *</label>
+                    <input type="url" id="spreadsheetUrl" name="SPREADSHEET_URL" placeholder="https://docs.google.com/spreadsheets/d/..." required>
+                    <small>Your Google Sheets URL with market configuration</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Configuration</button>
+            </form>
+        </section>
+
+        <!-- Parameters Info Section -->
+        <section class="params-section">
+            <h2>Trading Parameters</h2>
+            <p class="info-text">
+                Trading parameters are configured in your Google Spreadsheet under the "Hyperparameters" worksheet.
+                Below are the available parameters you can configure:
+            </p>
+
+            <div class="params-grid" id="paramsGrid">
+                <!-- Parameters will be loaded dynamically -->
+            </div>
+
+            <div class="info-box">
+                <h3>How to Configure Parameters</h3>
+                <ol>
+                    <li>Open your Google Spreadsheet (URL configured above)</li>
+                    <li>Navigate to the "Hyperparameters" worksheet</li>
+                    <li>Edit the values for each parameter type (e.g., "standard", "high_volatility")</li>
+                    <li>Save the spreadsheet - changes take effect immediately</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Market Selection Section -->
+        <section class="markets-section">
+            <h2>Market Selection</h2>
+            <div class="info-box">
+                <h3>How to Select Markets</h3>
+                <ol>
+                    <li>Open your Google Spreadsheet</li>
+                    <li>Navigate to the "Selected Markets" worksheet</li>
+                    <li>Add or remove markets you want to trade</li>
+                    <li>The bot will automatically start trading on selected markets</li>
+                </ol>
+                <p><strong>Tip:</strong> Check the "All Markets" or "Volatility Markets" worksheets to find suitable markets with good liquidity.</p>
+            </div>
+        </section>
+
+        <!-- Logs Section -->
+        <section class="logs-section">
+            <h2>Bot Logs</h2>
+            <div class="logs-container">
+                <button class="btn btn-secondary" onclick="loadLogs()">Refresh Logs</button>
+                <pre id="logsContent">Click "Refresh Logs" to view bot activity...</pre>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>⚠️ <strong>Warning:</strong> This bot interacts with real funds on Polymarket. Use at your own risk.</p>
+            <p>Make sure you understand the trading parameters and have tested with small amounts first.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
